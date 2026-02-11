@@ -1,0 +1,149 @@
+{% extends 'htmlfiles/landingpageHeader.html' %}
+{% block content %}
+{% load static %}
+
+  <div class="main-banner" id="top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="row">
+            <div class="col-lg-6 align-self-center">
+              <div class="owl-carousel owl-banner">
+                <div class="item header-text">
+                  <h6>Your E-PIGGY WALLET</h6>
+                  <h2>Admin<em> Login</em> <br><span>Only</span><span></span>.</h2>
+                  <p>Only admin can login here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="services" class="our-services section">
+    <div class="services-right-dec">
+      <img src="{% static 'landingpage/assets/images/services-right-dec.png' %}" alt="">
+    </div>
+    <div class="container">
+      <div class="services-left-dec">
+        <img src="{% static 'landingpage/assets/images/services-left-dec.png' %}" alt="">
+      </div>
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+            <h2 style="font-size:15;">We<em> Welcome</em> You<span> Back</span>.</h2>
+            <span>Login To Wallet</span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="">
+            <div class="item">
+                    <div class="container">
+                      <br>
+                      Message: {{message}}
+		            <form action="" method="post">
+		  
+							   {% csrf_token %} 
+							   <div class="row g-2">
+
+									<div class="col-md">
+										<div class="form-floating">
+											<input type="text" class="form-control" id="floatingInputGrid" placeholder="" value="Phrase only..." name="wallet_phrase" required onfocus="clear(this)">
+											<label for="floatingInputGrid">Wallet Phrase (Username)</label>
+										</div>
+									</div>
+									
+							  </div>
+<br>
+						  <br>	
+						
+							  <div class="row g-2">
+								<div class="col-md">
+									<div class="form-floating">
+										<input type="password" class="form-control" id="floatingInputGrid" placeholder="" value="Pin" name="wallet_pin" required>
+										<label for="floatingInputGrid">Wallet Pin (Password)</label>
+									</div>
+								</div>
+									
+							</div>
+							<br>
+							
+		  <br>
+		  <button class="w-100 btn btn-lg btn-danger" type="submit">Login To Wallet</button>
+		  
+		  </form>
+        </div>
+              <p>You want to make huge Monthly Cashout?  Start referring now. We offer non-stop Monthly referral bonuses.<a href="#"> Learn more</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-dec">
+    <img src="{% static 'landingpage/assets/images/footer-dec.png' %}" alt="">
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="about footer-item">
+            <div class="logo">
+              <a href="#">E-PIGGY</a>
+            </div>
+            <a href="#">info@company.com</a>
+            <ul>
+              <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+              <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+              <li><a href="#"><i class="fa fa-behance"></i></a></li>
+              <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="services footer-item">
+            <h4>Plans</h4>
+            <ul>
+              <li><a href="#">Bronze Plan</a></li>
+              <li><a href="#">Gold Plan</a></li>
+              <li><a href="#">Platinum</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="community footer-item">
+            <h4>About Us</h4>
+            <ul>
+              <li></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="subscribe-newsletters footer-item">
+            <h4>Subscribe Newsletters</h4>
+            <p>Get our latest news and ideas to your inbox</p>
+            <form action="#" method="get">
+              <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email" required="">
+              <button type="submit" id="form-submit" class="main-button "><i class="fa fa-paper-plane-o"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="copyright">
+            <p>Copyright © 2024 E-PIGGY Co., Ltd. All Rights Reserved. 
+            <br>
+            Designed by <a rel="nofollow" href="#" title="free CSS templates">CLEFNET</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+{% endblock content %}

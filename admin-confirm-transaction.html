@@ -1,0 +1,79 @@
+{% extends 'dashboard/dashboardheader.html' %}
+{% load static %}
+{% block content %}
+    <div class="container">
+
+        <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card-body p-0">
+                <!-- Nested Row within Card Body -->
+                <div class="row">
+                    <div class="col-lg-5 d-none d-lg-block bg-register-image"></div>
+                    <div class="col-lg-7">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">Confirm Customer Transaction</h1>
+                                <p style="color:red;">{{error_message}}</p>              
+                                <p style="color:lightgreen;">{{success_message}}</p>
+                                
+                            </div>
+                            <form class="user" method="post">
+                                {% csrf_token %} 
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <center>Customer ID (Do not Edit):</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                                            placeholder="{{customer_id}}" name="customer-id" value="{{customer_id}}">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <center>Customer Full Name (Do not Edit):</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleLastName"
+                                            placeholder="{{fullname}}" name="confirm-customer-id" value="{{fullname}}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <center>Customer Plan (Do not Edit):</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                                            placeholder="{{chosen_plan}}" name="customer-id" value="{{chosen_plan}}">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <center>Daily Amount (Do not Edit):</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleLastName"
+                                            placeholder="{{daily_amount}}" name="confirm-customer-id" value="{{daily_amount}}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <center>Deposit Amount (Do not Edit) NGN:</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                                            placeholder="{{deposit_amount}}" name="customer-id" value="{{deposit_amount}}">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <center>Date of Transaction:</center>
+                                        <input type="text" class="form-control form-control-user" id="exampleLastName"
+                                            placeholder="{{date}}" name="confirm-customer-id"  value="{{date}}">
+                                    </div>
+                                </div>
+                                
+                                <p>Only Admin</p>
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <center>Do not Edit:</center>
+                                        <input type="text" class="form-control form-control-user"
+                                            id="exampleInputPassword" placeholder="Confirm" name="depsitor-id" value="Confirm">
+                                    </div>
+                                </div>
+                                <button class="w-100 btn btn-lg btn-danger" type="submit">Confirm Transaction</button>
+                                <hr>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {% endblock content %}

@@ -1,0 +1,273 @@
+{% extends 'htmlfiles/SignupHeader.html' %}
+{% block content %}
+{% load static %}
+
+  <div class="main-banner" id="top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="row">
+            <div class="col-lg-6 align-self-center">
+              <div class="owl-carousel owl-banner">
+                <div class="item header-text">
+                  <h6>GET A E-PIGGY WALLET</h6>
+                  <h2>Sign Up<em> to Get Your </em> <br><span>E-PIGGY</span> Wallet<span> Now</span>.</h2>
+                  <p>Make Easy deposit, convinient payment, monitor your daily savings and make withdrawals.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="services" class="our-services section">
+    <div class="services-right-dec">
+      <img src="{% static 'landingpage/assets/images/services-right-dec.png' %}" alt="">
+    </div>
+    <div class="container">
+      <div class="services-left-dec">
+        <img src="{% static 'landingpage/assets/images/services-left-dec.png' %}" alt="">
+      </div>
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+            <h2 style="font-size:15;">Please<em> Provide Us With Your</em> Details To Help Us<span> Give You The Best Saving Services</span></h2>
+            <span>Sign Up</span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="">
+            <div class="item">
+              <h4>You Will Get a Referral ID in Your Wallet After Sign Up. </h4>
+                    <div class="container">
+                      
+		            <form action="" method="post">
+		  
+							   {% csrf_token %} 
+							   <div class="row g-2">
+                  <div style="color:blue;">Create A Secure Wallet Details.</div>
+                  <div style="color:red;">{{error_message}}</div><br>
+                  <p style="color:skyblue;">{{success_message}}</p>
+								<div class="col-md">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingPassword" placeholder="Wallet Phrase"
+                    name="wallet-phrase" required>
+                    <label for="floatingPassword">Wallet Phrase</label>
+                  </div>
+								</div>
+							</div>
+              <br>
+              <div class="row g-2">
+                <div style="color:red;">{{error_password_message}}</div><br>
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="password" class="form-control" id="floatingPassword" placeholder="Wallet Pin"
+                  name="wallet-pin" required>
+                  <label for="floatingPassword">Wallet Pin</label>
+                </div>
+              </div>
+              
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="password" class="form-control" id="floatingPassword" placeholder="Wallet Pin"
+                  name="wallet-pin2" required>
+                  <label for="floatingPassword">Confirm Wallet Pin</label>
+                </div>
+              </div>
+            </div>
+                      <br>
+							  <div class="row g-2">
+                  <div style="color:red;">{{error_referral_id_message1}}</div><br>
+                  <div style="color:skyblue;">{{error_referral_id_message2}}</div>
+								<div class="col-md">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingPassword" placeholder="Referral Id..." 
+                    name="referral-id">
+                    <label for="floatingPassword">Referral Id (Optional)</label>
+                  </div>
+								</div>
+
+                <br>
+                <div class="row g-2">
+                  <div style="color:blue;">(Note: Enter Only Your Bank Names.)</div>
+								<div class="col-md">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingPassword" placeholder="First Name"
+                    name="fname" required>
+                    <label for="floatingPassword">First Name</label>
+                  </div>
+								</div>
+								
+								<div class="col-md">
+									<div class="form-floating">
+                    <input type="text" class="form-control" id="floatingPassword" placeholder="Middle Name"
+                    name="mdname" required>
+                    <label for="floatingPassword">Middle Name</label>
+                  </div>
+								</div>
+							</div>
+              <br>
+              <div class="row g-2">
+                <div style="color:red;"></div>
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="floatingPassword" placeholder="Last Name"
+                  name="lname" required>
+                  <label for="floatingPassword">Last Name</label>
+                </div>
+              </div>
+              
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="floatingPassword" placeholder="email"
+                  name="the-email" required>
+                  <label for="floatingPassword">Email</label>
+                </div>
+              </div>
+            </div>
+						  
+						  <br>	
+
+              <div class="row g-2">
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="floatingPassword" placeholder="First Name"
+                  name="phone" required>
+                  <label for="floatingPassword">Active Phone Number</label>
+                </div>
+              </div>
+              
+              <div class="col-md">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="floatingPassword" placeholder="Middle Name"
+                  name="state-of-residence" required>
+                  <label for="floatingPassword">State of Residence</label>
+                </div>
+              </div>
+            </div>
+
+              <br>
+
+              <div class="row g-2">
+                <div style="color:blue;">Please Choose a Prefrrable Plan.</div>
+								<div class="col-md">
+									<div class="form-check">
+                    <input class="form-check-input" type="radio" name="get-plan" id="flexRadioDefault1"
+                    value="Bronze">
+                    <label class="form-check-label" for="flexRadioDefault1">
+                      Bronze Plan<br>
+                      (NGN 500 - 1500)
+                    </label>
+                  </div>
+								</div>
+                <div class="col-md">
+									<div class="form-check">
+                    <input class="form-check-input" type="radio" name="get-plan" id="flexRadioDefault1"
+                    value="Gold">
+                    <label class="form-check-label" for="flexRadioDefault1">
+                      Gold Plan<br>
+                      (NGN2000 - 9500)
+                    </label>
+                  </div>
+								</div>
+                <div class="col-md">
+									<div class="form-check">
+                    <input class="form-check-input" type="radio" name="get-plan" id="flexRadioDefault1"
+                    value="Platinum">
+                    <label class="form-check-label" for="flexRadioDefault1">
+                      Platinum Plan<br>
+                      (Multiple NGN 10000)
+                    </label>
+                  </div>
+								</div>
+
+                <div class="row g-2">
+                  <div style="color:red;">{{error_amount_message}}</div>
+								<div class="col-md">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingPassword" placeholder="daily amount"
+                    name="daily-amount" required>
+                    <label for="floatingPassword">Please Enter Decided Daily Amount (NGN):
+                      
+                    </label>
+                  </div>
+								</div>
+
+		  <br>
+		  <button class="w-100 btn btn-lg btn-primary" type="submit" style="background:#ff685f;">Submit Form</button>
+		  
+		  </form>
+        </div>
+              <p>What is E-PIIGY? How does it work? click to learn more.<a href="#">Learn More</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-dec">
+    <img src="{% static 'landingpage/assets/images/footer-dec.png' %}" alt="">
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="about footer-item">
+            <div class="logo">
+              <a href="#">E-PIGGY</a>
+            </div>
+            <a href="#">info@company.com</a>
+            <ul>
+              <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+              <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+              <li><a href="#"><i class="fa fa-behance"></i></a></li>
+              <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="services footer-item">
+            <h4>Plans</h4>
+            <ul>
+              <li><a href="#">Bronze Plan</a></li>
+              <li><a href="#">Gold Plan</a></li>
+              <li><a href="#">Platinum</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="community footer-item">
+            <h4>About Us</h4>
+            <ul>
+              <li></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="subscribe-newsletters footer-item">
+            <h4>Subscribe Newsletters</h4>
+            <p>Get our latest news and ideas to your inbox</p>
+            <form action="#" method="get">
+              <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email" required="">
+              <button type="submit" id="form-submit" class="main-button "><i class="fa fa-paper-plane-o"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="copyright">
+            <p>Copyright © 2024 E-PIGGY Co., Ltd. All Rights Reserved. 
+            <br>
+            Designed by <a rel="nofollow" href="#" title="free CSS templates">CLEFNET</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {% endblock content %}

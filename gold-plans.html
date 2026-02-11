@@ -1,0 +1,112 @@
+{% extends 'htmlfiles/landingpageHeader.html' %}
+{% block content %}
+{% load static %}
+
+  <div class="main-banner" id="top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="row">
+            <div class="col-lg-6 align-self-center">
+              <div class="owl-carousel owl-banner">
+                <div class="item header-text">
+                  <h6>Welcome To</h6>
+                  <h2>Gold<em> Plans</em> <span></span>.</h2>
+                  <p>
+                        Bronze Plans ranges from NGN 500 - NGN 1500. This plan is of a multiple of 
+                        NGN 500, that is , NGN 500, NGN 1000 and NGN 1500.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="services" class="our-services section">
+    <div class="services-right-dec">
+      <img src="{% static 'landingpage/assets/images/services-right-dec.png' %}" alt="">
+    </div>
+    <div class="container">
+      <div class="services-left-dec">
+        <img src="{% static 'landingpage/assets/images/services-left-dec.png' %}" alt="">
+      </div>
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+            <h2 style="font-size:15;">Choose<em> Your</em> Convinient<span> Gold Plan</span>.</h2>
+            <span>Bronze Plans</span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="">
+            <div class="item">
+              <h4>Make more money by referring more savers using your referral ID.</h4>
+                    <div class="container">
+		            <form action="" method="post">
+		  
+							   {% csrf_token %} 
+							   <div class="row g-2">
+
+									<div class="col-md">
+										<div class="form-floating">
+											<input type="text" class="form-control" id="floatingInputGrid" placeholder="" value="Phrase only..." name="school" required onfocus="clear(this)">
+											<label for="floatingInputGrid">Wallet ID</label>
+										</div>
+									</div>
+									
+							  </div>
+<br>
+						  <br>	
+						
+							  <div class="row g-2">
+									<div class="col-md">
+										<div class="form-floating">
+											<select class="form-select" id="floatingSelectGrid" aria-label="Floating label select example" name="your_class" required>
+												<option selected>Select From Gold Plans</option>
+												<option value="Trust Wallet">NGN 2000</option>
+												<option value="Binance">NGN 2500</option>	
+												<option value="Binance">NGN 3000</option>
+                                                <option value="Binance">NGN 3500</option>
+                                                <option value="Binance">NGN 4000</option>
+                                                <option value="Binance">NGN 4500</option>						
+                                                <option value="Binance">NGN 5000</option>
+                                                <option value="Binance">NGN 5500</option>
+                                                <option value="Binance">NGN 6000</option>
+                                                <option value="Binance">NGN 6500</option>
+                                                <option value="Binance">NGN 7000</option>
+                                                <option value="Binance">NGN 7500</option>
+                                                <option value="Binance">NGN 8000</option>
+                                                <option value="Binance">NGN 8500</option>
+                                                <option value="Binance">NGN 9000</option>
+                                                <option value="Binance">NGN 9500</option>
+											</select>
+											<label for="floatingSelectGrid">Wallet Type</label>
+										</div>
+									</div>
+									
+								  </div>
+							<br>
+							
+		  <br>
+		  <button class="w-100 btn btn-lg btn-primary" type="submit" style="background:#ff685f;">Choose Plan</button>
+		  
+		  </form>
+        </div>
+              <p>Don't have an ID?.<a href="#">Create E-PIGGY WALLET</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-dec">
+    <img src="{% static 'landingpage/assets/images/footer-dec.png' %}" alt="">
+  </div>
+
+  {% endblock content %}

@@ -1,0 +1,50 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('signup', views.customer_signup, name='signup'),
+    path('login', views.login_user, name='login'),
+    path('plans-details', views.plan_chosen, name='plans-details'),
+    path('bronze-plan', views.bronze_plan, name='bronze-plan'),
+    path('gold-plan', views.gold_plan, name='gold-plan'),
+    path('platinum-plan', views.platinum_plan, name='platinum-plan'),
+    path('admin-cashout-paid', views.admin_cashout_paid, name='admin-cashout-paid'),
+    path('admin-daily-transactions', views.admin_daily_transactions, name='admin-daily-transactions'),
+    path('admin-cashout-requests', views.admin_cashout_requests, name='admin-cashout-requests'),
+    path('admin-customers-logs', views.admin_customer_logs, name='admin-customers-logs'),
+    path('all-customers', views.admin_all_customers, name='all-customers'),
+    path('admin-deposit-page', views.admin_deposit_page, name='admin-deposit-page'),
+    path('admin-withdrawal-page', views.admin_withdrawal_page, name='admin-withdrawal-page'),
+    path('main-admin-dashboard', views.main_admin_dashboard, name='main-admin-dashboard'),
+    path('admin-customer-referrals', views.customer_referrals, name='admin-customer-referrals'),
+    path('admin-view-complaints', views.complaints, name='admin-view-complaints'),
+    path('admin-reply-complaints', views.reply_complaints, name='admin-reply-complaints'),
+    path('admin-view-messages', views.messages, name='admin-view-messages'),
+    path('admin-reply-messages', views.reply_messages, name='admin-reply-messages'),
+    path('charts', views.charts, name='charts'),
+    path('admin-add-new-staff', views.admin_add_new_staff, name='admin-add-new-staff'),
+    path('admin-confirm-transaction/<int:id>', views.admin_confirm_transaction, name='admin-confirm-transaction'),
+    path('admin-add-new-customer', views.admin_add_new_customer, name='admin-add-new-customer'),
+    #for staff
+    path('admin-staff', views.admin_staff, name='admin-staff'),
+    path('staff-cashout-page', views.admin_staff_cashout_page, name='staff-cashout-page'),
+    path('staff-customers-details', views.admin_staff_customer_details, name='staff-customers-details'),
+    path('staff-customers-logs', views.admin_staff_customer_logs, name='staff-customers-logs'),
+    path('staff-deposit-page', views.admin_staff_deposit, name='staff-deposit-page'),
+    path('staff-withdrawal-page', views.admin_staff_withdrawal_page, name='staff-withdrawal-page'),
+    path('staff-withdrawal-requests', views.admin_staff_withdrawal_request, name='staff-withdrawal-requests'),
+    #Paystack Payment Page
+    path('customer-deposit-page/paystack-payment-page/<str:username>/<int:amount>', views.paystack_payment_page, name='paystack-payment-page'),
+    #End of Paystack Payment Page
+    #for customer paystack_payment_page
+    path('customer-dashboard', views.customer_dashboard, name='customer-dashboard'),
+    path('ecard/<str:username>', views.customer_Ecard_monitor, name='ecard'),
+    path('customer-deposit-page/<str:username>', views.customer_deposit, name='customer-deposit'),
+    path('customer-referrals-activities', views.customer_referrals_activities, name='customer-referrals-activities'),
+    path('customer-withdrawal', views.customer_withdrawal, name='customer-withdrawal'),
+    path('customer-complaints', views.customer_make_complaints, name='customer-complaints'),
+    path('customer-cashouts-transactions', views.customers_request_transactions, name='customer-cashouts-transactions'),
+    path('customer-transactions', views.customers_transactions, name='customer-transactions'),
+    path('logout-user/', views.logout_user, name='logout'),
+]

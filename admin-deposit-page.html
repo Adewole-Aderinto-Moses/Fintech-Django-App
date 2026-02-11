@@ -1,0 +1,61 @@
+{% extends 'dashboard/dashboardheader.html' %}
+{% load static %}
+{% block content %}
+    <div class="container">
+
+        <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card-body p-0">
+                <!-- Nested Row within Card Body -->
+                <div class="row">
+                    <div class="col-lg-5 d-none d-lg-block bg-register-image"></div>
+                    <div class="col-lg-7">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">Deposit Cash To Customer's Wallet</h1>
+                                <p style="color:red;">{{error_deposit_message}}</p>
+                                <p style="color:red;">{{error_customer_id}}</p>
+                                <p style="color:blue;">{{details1}}</p>
+                                <p style="color:maroon;">{{details2}}</p>                               
+                                <p style="color:lightgreen;">{{message_success}}</p>
+                                
+                            </div>
+                            <form class="user" method="post">
+                                {% csrf_token %} 
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                                            placeholder="Customer Id" name="customer-id" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control form-control-user" id="exampleLastName"
+                                            placeholder=" Confirm Customer Id" name="confirm-customer-id" required>
+                                    </div>
+                                </div>
+                                <p>Amount (NGN): </p>
+                                <div class="form-group">
+                                    <input type="number" class="form-control form-control-user" id="exampleInputEmail"
+                                        placeholder="Amount (NGN)" name="amount-deposited" required>
+                                </div>
+                                <p>Only Admin</p>
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="text" class="form-control form-control-user"
+                                            id="exampleInputPassword" placeholder="Depositor Id" name="depsitor-id">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control form-control-user"
+                                            id="exampleRepeatPassword" placeholder="Confirm Depositor Id" name="depositor-id">
+                                    </div>
+                                </div>
+                                <button class="w-100 btn btn-lg btn-danger" type="submit">Deposit Cash</button>
+                                <hr>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {% endblock content %}
